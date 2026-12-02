@@ -188,11 +188,9 @@ where
         smax = smax.max(val.abs());
     }
 
-    let thresh;
-
     let n_real: A::Real = FromPrimitive::from_usize(n).unwrap();
 
-    if tol >= zero {
+    let thresh = if tol >= zero {
         // Relative accuracy desired
         let mut sminoa = d[0].abs();
         if sminoa != zero {
@@ -206,11 +204,11 @@ where
             }
             sminoa /= n_real.sqrt();
         }
-        thresh = (tol * sminoa).max(maxitr * (n_real * (n_real * unfl)));
+        (tol * sminoa).max(maxitr * (n_real * (n_real * unfl)))
     } else {
         // Absolute accuracy desired
-        thresh = (tol.abs() * smax).max(maxitr * (n_real * (n_real * unfl)));
-    }
+        (tol.abs() * smax).max(maxitr * (n_real * (n_real * unfl)))
+    };
 
     // Prepare for main iteration loop for the singular values
     let maxitdivn = (maxitr * n_real).to_usize().unwrap();
