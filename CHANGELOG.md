@@ -9,7 +9,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Chagned
 
-* Requires Rust 1.71 or later.
+* Requires Rust 1.77 or later.
 
 ## [0.8.0] - 2025-11-17
 

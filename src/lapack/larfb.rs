@@ -22,8 +22,8 @@ pub fn left_notrans_forward_columnwise<A, SV, ST, SC>(
     ST: Data<Elem = A>,
     SC: DataMut<Elem = A>,
 {
-    assert!(v.nrows() == c.nrows());
-    assert!(v.ncols() == t.ncols());
+    assert_eq!(v.nrows(), c.nrows());
+    assert_eq!(v.ncols(), t.ncols());
     assert!(t.ncols() <= c.nrows());
     if c.is_empty() {
         return;
