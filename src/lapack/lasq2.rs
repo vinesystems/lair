@@ -278,7 +278,7 @@ where
                 dee = z[i4_loop] * (dee / (dee + z[i4_loop - 3]));
                 if dee <= deemin {
                     deemin = dee;
-                    kmin = (i4_loop + 3) / 4;
+                    kmin = i4_loop.div_ceil(4);
                 }
                 i4_loop += 4;
             }
