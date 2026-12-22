@@ -31,7 +31,6 @@ approx = "0.5"                                        # ndarray 0.17 implements 
 criterion = "0.8"
 ndarray = { version = "0.17", features = ["approx"] }
 ndarray-rand = "0.16"
-rand_isaac = "0.5"
 
 [[bench]]
 name = "gebrd"

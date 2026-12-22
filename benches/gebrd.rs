@@ -3,10 +3,10 @@
 use criterion::{criterion_group, criterion_main, Criterion};
 use lair::bench_lapack::gebrd_tall;
 use ndarray::Array;
+use ndarray_rand::rand::rngs::StdRng;
 use ndarray_rand::rand::SeedableRng;
 use ndarray_rand::rand_distr::Uniform;
 use ndarray_rand::RandomExt;
-use rand_isaac::isaac64::Isaac64Rng;
 
 #[cfg(target_os = "macos")]
 mod accelerate {
@@ -84,7 +84,7 @@ mod accelerate {
 
 fn gebrd_200x100(c: &mut Criterion) {
     let mut group = c.benchmark_group("gebrd");
-    let mut rng = Isaac64Rng::seed_from_u64(0);
+    let mut rng = StdRng::seed_from_u64(0);
     let m: i32 = 200;
     let n: i32 = 100;
     let a = Array::random_using(
