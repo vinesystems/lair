@@ -52,6 +52,15 @@ macro_rules! trait_scalar_body {
         fn acosh(self) -> Self;
         #[must_use]
         fn atanh(self) -> Self;
+
+        /// Computes `self * a + b`, with a single rounding where the target
+        /// has a fused multiply-add instruction.
+        #[doc(hidden)]
+        #[inline]
+        #[must_use]
+        fn fused_mul_add(self, a: Self, b: Self) -> Self {
+            self * a + b
+        }
     };
 }
 
@@ -155,6 +164,15 @@ macro_rules! impl_scalar_t_body {
         #[inline]
         fn atanh(self) -> Self {
             self.atanh()
+        }
+
+        #[inline]
+        fn fused_mul_add(self, a: Self, b: Self) -> Self {
+            if cfg!(any(target_arch = "aarch64", target_feature = "fma")) {
+                Float::mul_add(self, a, b)
+            } else {
+                self * a + b
+            }
         }
     };
 }
